@@ -1,2 +1,3 @@
-import f from"fs";let{MAKEFUN_INPUT_DIR:I,MAKEFUN_OUTPUT_DIR:O}=process.env,d=f.readdirSync(I)[0],F=0,C=JSON.parse(f.readFileSync(I+"/"+d)).games.flatMap(({daily_visits:f,days_since_release:C,visits:O,favorites:d,id,avg_session_min:a})=>{F+=(f=f.slice(-C)).slice(-1)[0]-.9*f[0];return!f.some((I,C)=>I>3*f[C-1])&a>=8&d*33>O&O<25e3&(O+=f.slice(-3).reduce((I,C)=>I+C)*10*f.slice(-1)[0]/f[0])>77e3?[[O,id]]:[]});
-f.writeFileSync(O+"/"+d.slice(0,-2)+"out",JSON.stringify(F<0?[]:C.sort((I,C)=>C[0]-I[0]).map(I=>I[1]).slice(0,10)))
+import f from"fs";
+let{MAKEFUN_INPUT_DIR:Q,MAKEFUN_OUTPUT_DIR:W}=process.env,n=f.readdirSync(Q)[0],D=0,R=JSON.parse(f.readFileSync(Q+"/"+n)).games.flatMap(g=>{let v=g.daily_visits.slice(-g.days_since_release),a=v[0],b=v[v.length-1];D+=b-.9*a;let p=g.visits+v.slice(-3).reduce((x,y)=>x+y,0)*10*b/a;return!v.some((x,i)=>i&&x>3*v[i-1])&&g.avg_session_min>=8&&g.favorites*33>g.visits&&g.visits<25e3&&p>77e3?[[p,g.id]]:[]});
+f.writeFileSync(W+"/"+n.slice(0,-2)+"out",JSON.stringify(D<0?[]:R.sort((x,y)=>y[0]-x[0]).slice(0,10).map(x=>x[1])));
