@@ -1,3 +1,1 @@
-import f from"fs";
-let{MAKEFUN_INPUT_DIR:Q,MAKEFUN_OUTPUT_DIR:W}=process.env,n=f.readdirSync(Q)[0],D=0,R=JSON.parse(f.readFileSync(Q+"/"+n)).games.flatMap(g=>{let v=g.daily_visits.slice(-g.days_since_release),a=v[0],b=v[v.length-1];D+=b-.9*a;let p=g.visits+v.slice(-3).reduce((x,y)=>x+y,0)*10*b/a;return!v.some((x,i)=>i&&x>3*v[i-1])&&g.avg_session_min>=8&&g.favorites*33>g.visits&&g.visits<25e3&&p>77e3?[[p,g.id]]:[]});
-f.writeFileSync(W+"/"+n.slice(0,-2)+"out",JSON.stringify(D<0?[]:R.sort((x,y)=>y[0]-x[0]).slice(0,10).map(x=>x[1])));
+import f from'fs';let d=f.readdirSync('/input')[0],G=JSON.parse(f.readFileSync('/input/'+d)).games.filter(g=>{let[P,d,a,c,f]=Object.values(g).slice(-5);f=f.slice(-c);return g.name=a>=8&d*33>P&25e3>P&!f.some((x,i)=>x>f[i-1]*3)&(P=f.slice(-3).reduce((x,y)=>x+y)*f.slice(-1)[0]/f[0])>72e2?P:0}).sort((x,y)=>y.name-x.name);f.writeFileSync('/output/'+d.slice(0,-2)+'out',JSON.stringify(G.slice(0,(G[0]?.name>9e3)*10).map(g=>g.id)))
